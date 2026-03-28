@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>G Classic Mobiles | Accessories & Custom Back Stickers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrapper">
+        <a class="brand" href="#">G Classic Mobiles</a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#customize">Custom Sticker</a></li>
+            <li><a href="#checkout">Checkout</a></li>
+          </ul>
+        </nav>
+        <button id="cartButton" class="cart-button" type="button">Cart (0)</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Trusted by Mobile Lovers</p>
+            <h1>Your One-Stop Mobile Accessories E-Commerce Store</h1>
+            <p class="hero-copy">
+              Shop premium mobile cases, screen cards, earphones, earbuds, chargers, cables,
+              and more. Plus design and order your own custom back sticker in minutes.
+            </p>
+            <a href="#products" class="btn btn-primary">Start Shopping</a>
+          </div>
+          <div class="hero-card">
+            <h3>What you get</h3>
+            <ul>
+              <li>Fast category filters</li>
+              <li>Shopping cart + order summary</li>
+              <li>Custom sticker size-fit preview</li>
+              <li>Responsive mobile-friendly design</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="categories" class="section">
+        <div class="container">
+          <h2>Shop by Category</h2>
+          <div class="category-grid" id="categoryGrid"></div>
+        </div>
+      </section>
+
+      <section id="products" class="section section-muted">
+        <div class="container">
+          <div class="section-head">
+            <h2>Popular Accessories</h2>
+            <select id="categoryFilter" aria-label="Filter products by category">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </section>
+
+      <section id="customize" class="section">
+        <div class="container">
+          <h2>Customize Your Back Sticker</h2>
+          <p class="section-copy">
+            Choose your phone brand and model, upload your image, and preview how it fits on
+            your phone back panel before ordering.
+          </p>
+
+          <div class="customizer-layout">
+            <form id="stickerForm" class="customizer-form">
+              <label>
+                Phone Brand
+                <select id="brandSelect" required>
+                  <option value="">Select brand</option>
+                </select>
+              </label>
+
+              <label>
+                Phone Model
+                <select id="modelSelect" required disabled>
+                  <option value="">Select model</option>
+                </select>
+              </label>
+
+              <label>
+                Upload Sticker Image
+                <input id="imageUpload" type="file" accept="image/*" required />
+              </label>
+
+              <label>
+                Sticker Quantity
+                <input id="stickerQty" type="number" min="1" value="1" required />
+              </label>
+
+              <button class="btn btn-primary" type="submit">Add Custom Sticker to Cart</button>
+            </form>
+
+            <div class="preview-panel">
+              <h3>Live Fit Preview</h3>
+              <p id="modelSpecs">Select a model to view dimensions.</p>
+              <div id="phonePreview" class="phone-preview" aria-live="polite">
+                <div id="stickerLayer" class="sticker-layer"></div>
+                <span class="camera-dot"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="checkout" class="section section-muted">
+        <div class="container checkout-grid">
+          <div>
+            <h2>Checkout</h2>
+            <p class="section-copy">
+              Review your cart and place your order. This is a demo checkout flow ready for backend
+              integration.
+            </p>
+            <ul id="cartList" class="cart-list"></ul>
+          </div>
+
+          <aside class="order-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong id="subtotal">₹0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Delivery</span>
+              <strong id="delivery">₹49</strong>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <strong id="total">₹49</strong>
+            </div>
+            <button id="placeOrder" class="btn btn-primary" type="button">Place Order</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="year"></span> G Classic Mobiles. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
